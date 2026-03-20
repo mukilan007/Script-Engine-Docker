@@ -4,6 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     libsndfile1 \
     curl \
+    fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -19,7 +20,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN mkdir -p /app/exports /app/models /app/downloads /app/videos /app/audio
+RUN mkdir -p /app/exports /app/models /app/downloads /app/videos /app/audio /app/logs
 
 EXPOSE 8000
 

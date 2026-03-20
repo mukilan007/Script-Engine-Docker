@@ -13,6 +13,7 @@ services:
     volumes:
       - ./exports:/app/exports
       - ./models:/app/models
+      - ./logs:/app/logs
 
   worker:
     build: .
@@ -24,6 +25,7 @@ services:
     volumes:
       - ./exports:/app/exports
       - ./models:/app/models
+      - ./logs:/app/logs
 
   redis:
     image: redis:7-alpine
