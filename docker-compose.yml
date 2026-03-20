@@ -1,0 +1,32 @@
+# Paste this content into docker-compose.yml:
+
+# version: '3.8'
+services:
+  api:
+    build: .
+    container_name: script-engine-api
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - redis
+    volumes:
+      - ./exports:/app/exports
+      - ./models:/app/models
+
+  worker:
+    build: .
+    container_name: script-engine-worker
+    command: celery -A app.worker worker --loglevel=info
+    env_file: .env
+    depends_on:
+      - redis
+    volumes:
+      - ./exports:/app/exports
+      - ./models:/app/models
+
+  redis:
+    image: redis:7-alpine
+    container_name: script-engine-redis
+    ports:
+      - "6379:6379"
